@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spark-clock-control"
+version = "0.1.0"
+description = "Zero-spawn ctypes NVML thermal and dI/dt power-transient clock governor for NVIDIA GB10 / DGX Spark clusters, plus Grace ARMv9 X925 IRQ isolation."
+readme = "README.md"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "Zain", email = "zain@cohorra.com" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/ZainAlzh/spark-clock-control"
+Repository = "https://github.com/ZainAlzh/spark-clock-control"
+Issues = "https://github.com/ZainAlzh/spark-clock-control/issues"
+
+[project.scripts]
+spark-clock-control = "spark_clock_control.governor:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

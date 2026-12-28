@@ -1,0 +1,14 @@
+[Unit]
+Description=Zero-spawn ctypes NVML thermal and dI/dt clock governor for GB10 / DGX Spark
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/spark-clock-control
+Restart=always
+RestartSec=2
+Environment=SPARK_THERMAL_DIR=/var/log/spark-thermal
+Environment=SPARK_THERMAL_FSYNC_SECS=60
+
+[Install]
+WantedBy=multi-user.target

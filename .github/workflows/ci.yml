@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Shell syntax and lint
+        run: |
+          bash -n scripts/spark-x925-isolate.sh
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck scripts/spark-x925-isolate.sh
+          fi
+      - name: Run built-in self-test
+        run: spark-clock-control --self-test
+      - name: Run pytest suite
+        run: pytest -v
+
+  test-macos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run built-in self-test and pytest
+        run: |
+          spark-clock-control --self-test
+          pytest -v

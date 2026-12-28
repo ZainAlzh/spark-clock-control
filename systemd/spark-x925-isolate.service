@@ -1,0 +1,11 @@
+[Unit]
+Description=Grace ARMv9 X925 cpuidle LPI-1 and ConnectX-7 / NVIDIA IRQ isolation
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/spark-x925-isolate.sh --apply
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
